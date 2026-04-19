@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RescueMesh AI — Disaster Response Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ========== AUTH SCREEN ========== -->
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-bg"></div>
+  <div class="auth-card">
+    <div class="logo-block">
+      <span class="logo-icon">🛡️</span>
+      <h1>RescueMesh AI</h1>
+      <p>Disaster Response Intelligence Platform</p>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-form" class="form-panel active">
+      <h2>Sign In</h2>
+      <form onsubmit="handleLogin(event)">
+        <div class="field-group">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required />
+        </div>
+        <div class="field-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Enter password" required />
+        </div>
+        <div class="field-group">
+          <label>Role</label>
+          <select id="login-role" required>
+            <option value="">Select your role</option>
+            <option value="citizen">Citizen</option>
+            <option value="volunteer">Volunteer</option>
+            <option value="authority">Authority</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary full-width">Enter Rescue Network</button>
+      </form>
+      <p class="switch-link">No account? <a href="#" onclick="switchForm('signup')">Sign Up</a></p>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signup-form" class="form-panel">
+      <h2>Create Account</h2>
+      <form onsubmit="handleSignup(event)">
+        <div class="field-group">
+          <label>Full Name</label>
+          <input type="text" id="signup-name" placeholder="Your full name" required />
+        </div>
+        <div class="field-group">
+          <label>Email</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" required />
+        </div>
+        <div class="field-group">
+          <label>Phone</label>
+          <input type="tel" id="signup-phone" placeholder="10-digit mobile number" required />
+        </div>
+        <div class="field-group">
+          <label>Password</label>
+          <input type="password" id="signup-password" placeholder="Create a password" required />
+        </div>
+        <div class="field-group">
+          <label>Role</label>
+          <select id="signup-role" required>
+            <option value="">Select your role</option>
+            <option value="citizen">Citizen</option>
+            <option value="volunteer">Volunteer</option>
+            <option value="authority">Authority</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>District</label>
+          <input type="text" id="signup-district" placeholder="Your district (e.g., Nanded)" required />
+        </div>
+        <button type="submit" class="btn-primary full-width">Create Account</button>
+      </form>
+      <p class="switch-link">Have an account? <a href="#" onclick="switchForm('login')">Sign In</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div id="main-app" class="main-app hidden">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span>🛡️</span> RescueMesh AI
+    </div>
+    <div class="nav-links">
+      <a href="#" onclick="showSection('home')" class="nav-link active">Home</a>
+      <a href="#" onclick="showSection('alerts')" class="nav-link">Alerts</a>
+      <a href="#" onclick="showSection('guide')" class="nav-link">Guide</a>
+      <a href="#" onclick="showSection('volunteer')" class="nav-link">Volunteer</a>
+      <a href="#" onclick="showSection('contacts')" class="nav-link">Emergency</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-sos" onclick="openSOS()">🆘 SOS</button>
+      <span id="nav-user" class="nav-user"></span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- HOME SECTION -->
+  <section id="section-home" class="section active">
+    <div class="hero">
+      <h1>RESCUEMESH AI</h1>
+      <p>Real-Time Disaster Intelligence & Emergency Response</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showSection('alerts')">📡 Send Alert</button>
+        <button class="btn-outline" onclick="showSection('guide')">📖 Disaster Guide</button>
+        <button class="btn-outline" onclick="showSection('contacts')">📞 Emergency Nos.</button>
+        <button class="btn-outline" onclick="showSection('volunteer')">🤝 Volunteer</button>
+      </div>
+    </div>
+
+    <!-- AI ASSISTANT -->
+    <div class="card ai-card">
+      <div class="ai-header">
+        <span>🤖</span>
+        <div>
+          <strong>RescueMesh AI Assistant</strong>
+          <span class="badge-online">● Online</span>
+        </div>
+      </div>
+      <div id="chat-box" class="chat-box">
+        <div class="chat-msg bot">🛡️ Hello! I'm RescueMesh AI. Tell me your emergency and I'll guide you. What's happening?</div>
+      </div>
+      <div class="quick-prompts">
+        <button onclick="sendQuick('🏔️ Earthquake now!')">🏔️ Earthquake</button>
+        <button onclick="sendQuick('🌊 Flood rising')">🌊 Flood</button>
+        <button onclick="sendQuick('🔥 Building fire')">🔥 Fire</button>
+        <button onclick="sendQuick('🏥 First aid needed')">🏥 First Aid</button>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Describe your situation…" onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="btn-primary" onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERTS SECTION -->
+  <section id="section-alerts" class="section">
+    <div class="section-title">📡 Emergency Alert Center</div>
+
+    <div class="card">
+      <h3>🆘 Send SOS / Report Disaster</h3>
+      <form onsubmit="sendSOS(event)" id="sos-form">
+        <div class="field-group">
+          <label>Disaster Type</label>
+          <select id="sos-type" required>
+            <option value="">Select type</option>
+            <option>Earthquake</option>
+            <option>Flood</option>
+            <option>Fire</option>
+            <option>Cyclone</option>
+            <option>Accident</option>
+            <option>Medical Emergency</option>
+            <option>Tsunami</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Your Location / Address</label>
+          <input type="text" id="sos-location" placeholder="Street, area, landmark…" required />
+        </div>
+        <div class="field-group">
+          <label>Number of People Affected</label>
+          <input type="number" id="sos-people" placeholder="Approximate count" min="1" />
+        </div>
+        <div class="field-group">
+          <label>Description</label>
+          <textarea id="sos-desc" rows="3" placeholder="Describe the situation briefly…" required></textarea>
+        </div>
+        <div class="field-group">
+          <label>Your Contact Number</label>
+          <input type="tel" id="sos-phone" placeholder="Mobile number for callback" required />
+        </div>
+        <button type="submit" class="btn-danger full-width">📡 BROADCAST SOS</button>
+      </form>
+      <div id="sos-sent" class="alert-success hidden">✅ SOS Sent! Authorities have been notified. Help is on the way. Stay calm and stay safe.</div>
+    </div>
+
+    <div class="card">
+      <h3>📋 Submitted Alerts (This Session)</h3>
+      <div id="alert-log" class="alert-log">
+        <p class="muted">No alerts submitted yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE SECTION -->
+  <section id="section-guide" class="section">
+    <div class="section-title">📖 Disaster Response Guides</div>
+    <div class="tab-bar">
+      <button class="tab active" onclick="showGuide('earthquake', this)">🏔️ Earthquake</button>
+      <button class="tab" onclick="showGuide('flood', this)">🌊 Flood</button>
+      <button class="tab" onclick="showGuide('fire', this)">🔥 Fire</button>
+      <button class="tab" onclick="showGuide('cyclone', this)">🌪️ Cyclone</button>
+      <button class="tab" onclick="showGuide('tsunami', this)">🌊 Tsunami</button>
+      <button class="tab" onclick="showGuide('accident', this)">🚗 Accident</button>
+    </div>
+    <div id="guide-content" class="card guide-card"></div>
+  </section>
+
+  <!-- VOLUNTEER SECTION -->
+  <section id="section-volunteer" class="section">
+    <div class="section-title">🤝 Volunteer Registration</div>
+    <div class="card">
+      <h3>Register as Volunteer</h3>
+      <form onsubmit="registerVolunteer(event)">
+        <div class="field-group">
+          <label>Full Name</label>
+          <input type="text" id="vol-name" placeholder="Your full name" required />
+        </div>
+        <div class="field-group">
+          <label>Phone</label>
+          <input type="tel" id="vol-phone" placeholder="Mobile number" required />
+        </div>
+        <div class="field-group">
+          <label>Skill / Role</label>
+          <select id="vol-skill" required>
+            <option value="">Select skill</option>
+            <option>Medical Aid</option>
+            <option>Search & Rescue</option>
+            <option>Food & Water Distribution</option>
+            <option>Shelter Setup</option>
+            <option>Communication & Tech</option>
+            <option>Evacuation Support</option>
+            <option>General Assistance</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>District / Area</label>
+          <input type="text" id="vol-district" placeholder="e.g., Nanded" required />
+        </div>
+        <div class="field-group">
+          <label>Availability</label>
+          <select id="vol-availability" required>
+            <option value="">Select</option>
+            <option>Available Now</option>
+            <option>Available on Call</option>
+            <option>Weekends Only</option>
+            <option>Specific Hours</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Any medical conditions / notes (optional)</label>
+          <textarea id="vol-notes" rows="2" placeholder="e.g., trained first-aider, own vehicle available…"></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">✅ Register as Volunteer</button>
+      </form>
+      <div id="vol-success" class="alert-success hidden">🎉 You're registered! Our team will contact you when help is needed in your area.</div>
+    </div>
+  </section>
+
+  <!-- EMERGENCY CONTACTS SECTION -->
+  <section id="section-contacts" class="section">
+    <div class="section-title">📞 Emergency Contacts</div>
+    <div class="contacts-grid">
+      <a href="tel:112" class="contact-card red"><span class="contact-num">112</span><span>National Emergency</span></a>
+      <a href="tel:101" class="contact-card orange"><span class="contact-num">101</span><span>Fire Brigade</span></a>
+      <a href="tel:102" class="contact-card blue"><span class="contact-num">102</span><span>Ambulance</span></a>
+      <a href="tel:100" class="contact-card navy"><span class="contact-num">100</span><span>Police</span></a>
+      <a href="tel:1078" class="contact-card teal"><span class="contact-num">1078</span><span>Flood Relief</span></a>
+      <a href="tel:1070" class="contact-card green"><span class="contact-num">1070</span><span>NDRF Disaster</span></a>
+      <a href="tel:18001111363" class="contact-card purple"><span class="contact-num">1800-111-363</span><span>Child Helpline</span></a>
+      <a href="tel:181" class="contact-card pink"><span class="contact-num">181</span><span>Women Helpline</span></a>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <h3>📍 Local Emergency Contacts — Nanded</h3>
+      <table class="local-table">
+        <tr><td>Dr. Shankarrao Chavan Govt Hospital</td><td><a href="tel:02462234455">02462-234455</a></td></tr>
+        <tr><td>Nanded Police Control Room</td><td><a href="tel:02462234100">02462-234100</a></td></tr>
+        <tr><td>Nanded Fire Station</td><td><a href="tel:02462222222">02462-222222</a></td></tr>
+        <tr><td>Nanded Flood Control Room</td><td><a href="tel:02462245678">02462-245678</a></td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <h3>📍 Share Your Location with Authorities</h3>
+      <form onsubmit="shareLocation(event)">
+        <div class="field-group">
+          <label>Your Name</label>
+          <input type="text" id="loc-name" placeholder="Full name" required />
+        </div>
+        <div class="field-group">
+          <label>Phone</label>
+          <input type="tel" id="loc-phone" placeholder="Contact number" required />
+        </div>
+        <div class="field-group">
+          <label>Address / Landmark</label>
+          <input type="text" id="loc-address" placeholder="Where are you?" required />
+        </div>
+        <div class="field-group">
+          <label>Situation</label>
+          <input type="text" id="loc-situation" placeholder="e.g., stranded, need evacuation" required />
+        </div>
+        <button type="submit" class="btn-primary full-width">📍 Share My Location</button>
+      </form>
+      <div id="loc-success" class="alert-success hidden">✅ Location shared with local authorities. Keep your phone on.</div>
+    </div>
+  </section>
+
+</div><!-- end main-app -->
+
+<!-- SOS MODAL -->
+<div id="sos-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <h2>🆘 SEND SOS SIGNAL?</h2>
+    <p>This will record your emergency request. Fill in the details quickly.</p>
+    <div class="field-group">
+      <label>Emergency Type</label>
+      <select id="modal-sos-type">
+        <option>Earthquake</option><option>Flood</option><option>Fire</option>
+        <option>Medical</option><option>Cyclone</option><option>Other</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label>Your Location</label>
+      <input type="text" id="modal-sos-loc" placeholder="Area / Landmark" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeSOS()">Cancel</button>
+      <button class="btn-danger" onclick="confirmSOS()">YES, SEND SOS</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
